@@ -39,9 +39,9 @@ export async function laadVerslag(supabase: SupabaseClient): Promise<{ input: Ve
   }
 
   const tel = (rows: { survey_id: string }[] | null, id: string) => (rows ?? []).filter((r) => r.survey_id === id).length;
-  // Oude versies en de voorbeeldenquête horen niet in het verslag.
+  // Oude versies horen niet in het verslag.
   const enquetes: VerslagEnquete[] = (surveys ?? [])
-    .filter((s) => !/^oud/i.test(s.title) && !/data 2/i.test(s.title))
+    .filter((s) => !/^oud/i.test(s.title))
     .map((s) => ({ id: s.id, title: s.title, reacties: tel(responses, s.id), vragen: tel(questions, s.id) }));
 
   const { data: ivData } = await supabase

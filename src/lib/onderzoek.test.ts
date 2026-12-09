@@ -15,9 +15,8 @@ const enquete: OnderzoekEnquete = {
 };
 
 describe("onderzoek", () => {
-  it("laat oude en voorbeeldenquêtes weg", () => {
+  it("laat oude enquêtes weg", () => {
     expect(isEchteEnquete("Oud – AI en werk")).toBe(false);
-    expect(isEchteEnquete("Werknemers data 2")).toBe(false);
     expect(isEchteEnquete("AI en de toekomst van werk – werknemers")).toBe(true);
   });
 

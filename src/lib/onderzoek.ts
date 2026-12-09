@@ -16,9 +16,9 @@ import {
  * en alle cijfers rekent het systeem uit de data.
  */
 
-/** Oude versies en de voorbeeldenquête horen niet bij het eigen onderzoek. */
+/** Oude versies horen niet bij het eigen onderzoek. */
 export function isEchteEnquete(title: string): boolean {
-  return !/^oud/i.test(title) && !/data 2/i.test(title);
+  return !/^oud/i.test(title);
 }
 
 export type OnderzoekEnquete = { id: string; title: string; vragen: Vraag[]; reacties: Reactie[] };
